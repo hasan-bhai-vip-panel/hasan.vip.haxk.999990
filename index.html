@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> 𓆩〆𝐓𝐑_𝐇𝐀𝐒𝐀𝐍_𝐍𝐆𝐗𝐌❀𓆪 </title>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-database-compat.js"></script>
+
+    <style>
+        html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;}
+        iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:none;z-index:1;}
+        
+        .corner-light{position:fixed;width:20px;height:20px;z-index:999998;opacity:0.8;}
+        .corner-1{top:0;left:0;border-top:2px solid #f00;border-left:2px solid #00f;animation:lightGlow 1.5s infinite;color:#f00;}
+        .corner-2{top:0;right:0;border-top:2px solid #0f0;border-right:2px solid #ff0;animation:lightGlow 1.8s infinite;color:#0f0;}
+        .corner-3{bottom:0;left:0;border-bottom:2px solid #f00;border-left:2px solid #ff0;animation:lightGlow 2.1s infinite;color:#ff0;}
+        .corner-4{bottom:0;right:0;border-bottom:2px solid #0f0;border-right:2px solid #00f;animation:lightGlow 2.4s infinite;color:#00f;}
+        @keyframes lightGlow{ 0%,100%{opacity:0.3;} 50%{opacity:0.9;filter:drop-shadow(0 0 8px currentColor);} }
+
+        .main-box{position:fixed;top:15px;left:15px;width:130px;background:#0d0d1f;border:3px solid #ff2eff;border-radius:20px;padding:8px;text-align:center;z-index:999999;box-shadow:0 0 20px #ff00ff;cursor:move;touch-action:none;}
+        
+        .login-title{font-size:11px;font-weight:bold;margin:0 0 8px 0;animation:nameColor 3s infinite linear;white-space:nowrap;}
+        @keyframes nameColor{ 0%{color:#f00;} 25%{color:#00f;} 50%{color:#ff0;} 75%{color:#0f0;} 100%{color:#f00;} }
+
+        .logo-container{margin:4px auto 8px;width:60px;height:60px;position:relative;pointer-events:none;}
+        .logo-border{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;border:3px solid transparent;animation:logoBorderRotate 2s linear infinite;box-sizing:border-box;}
+        @keyframes logoBorderRotate{ 0%{border-top-color:#f00;border-right-color:#00f;border-bottom-color:#0f0;border-left-color:#ff0;transform:rotate(0deg);} 100%{border-top-color:#f00;border-right-color:#00f;border-bottom-color:#0f0;border-left-color:#ff0;transform:rotate(360deg);} }
+        .logo-inner{width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;overflow:hidden;margin:3px;position:relative;}
+        .logo-inner img{width:100%;height:100%;object-fit:cover;display:block;}
+
+        .password-input{width:100px;padding:3px;background:#000;border:2px solid #0f0;border-radius:8px;color:#f00;text-align:center;font-size:10px;margin:3px auto;display:block;outline:none;}
+        .login-btn{width:100px;padding:5px;margin-top:3px;border:none;border-radius:8px;font-weight:bold;font-size:11px;cursor:pointer;animation:btnRedGreen 1.5s infinite alternate;}
+        @keyframes btnRedGreen{ 0%{background:#f00;} 100%{background:#0f0;} }
+
+        #floatingLogo{position:fixed;top:20px;left:20px;width:60px;height:60px;z-index:1000001;display:none;cursor:move;touch-action:none;}
+        #signalBox{display:none; border-color: #00eeff; box-shadow: 0 0 20px #00ffff;}
+        .signal-main{font-size:22px;font-weight:bold;margin:2px 0;}
+        .timer{font-size:16px;font-weight:bold;padding:3px 6px;border-radius:6px;border:2px solid #f00;color:#f00;display:inline-block;margin-top:5px;}
+        .period-text{color:#fff; font-size:9px; font-weight:bold; margin-bottom:2px;}
+
+        .popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:20px;border-radius:15px;display:none;z-index:1000005;font-weight:bold;text-align:center;}
+    </style>
+</head>
+<body>
+
+    <iframe src="https://dkwin0.com/#/register?invitationCode=841341753817"></iframe>
+
+    <div class="corner-light corner-1"></div><div class="corner-light corner-2"></div>
+    <div class="corner-light corner-3"></div><div class="corner-light corner-4"></div>
+
+    <div class="main-box" id="loginBox">
+        <div class="login-title">𓆩〆𝐓𝐑_𝐇𝐀𝐒𝐀𝐍_𝐍𝐆𝐗𝐌❀𓆪</div>
+        <div class="logo-container">
+            <div class="logo-border"></div>
+            <div class="logo-inner"><img src="https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000080850.png?alt=media&token=36d750d3-a68b-4a8a-92e9-df35f8bf06c2"></div>
+        </div>
+        <input type="password" placeholder="Password" class="password-input" id="passwordInput">
+        <button class="login-btn" onclick="validateLogin()">LOGIN</button>
+        <div style="display:flex; justify-content:center; gap:5px; margin-top:8px;">
+            <button style="width:48px; font-size:9px; background:#f00; color:#fff; border:none; border-radius:6px; cursor:pointer;" onclick="minimize('loginBox')">𝐇𝐈𝐃𝐄</button>
+            <button style="width:48px; font-size:9px; background:#f00; color:#fff; border:none; border-radius:6px; cursor:pointer;" onclick="window.open('https://t.me/SAIME_VAI_111')">𝐉𝐎𝐈𝐍</button>
+        </div>
+    </div>
+
+    <div class="main-box" id="signalBox">
+        <div class="login-title">𓆩〆𝐓𝐑_𝐇𝐀𝐒𝐀𝐍_𝐍𝐆𝐗𝐌❀𓆪</div>
+        <div class="logo-container">
+            <div class="logo-border"></div>
+            <div class="logo-inner"><img src="https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000080850.png?alt=media&token=36d750d3-a68b-4a8a-92e9-df35f8bf06c2"></div>
+        </div>
+        <div id="periodDisplay" class="period-text">PERIOD: LOADING...</div>
+        <div class="signal-main" id="signalDisplay">WAIT</div>
+        <div id="signalNumber" style="color:#fff; font-weight:bold; font-size:16px;">0 ➪ 0</div>
+        <div class="timer" id="timerDisplay">00:30</div>
+        <div style="display:flex; justify-content:center; gap:5px; margin-top:8px;">
+            <button style="width:48px; font-size:9px; background:#f00; color:#fff; border:none; border-radius:6px; cursor:pointer;" onclick="minimize('signalBox')">𝐇𝐈𝐃𝐄</button>
+            <button style="width:48px; font-size:9px; background:#f00; color:#fff; border:none; border-radius:6px; cursor:pointer;" onclick="window.open('https://t.me/SAIME_VAI_111')">𝐉𝐎𝐈𝐍</button>
+        </div>
+    </div>
+
+    <div id="floatingLogo" onclick="restore()">
+        <div class="logo-border"></div>
+        <div class="logo-inner"><img src="https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000080850.png?alt=media&token=36d750d3-a68b-4a8a-92e9-df35f8bf06c2"></div>
+    </div>
+
+    <div class="popup" id="successPopup" style="background:rgba(0,20,0,0.9); border:3px solid #0f0; color:#0f0;">𝐒𝐔𝐂𝐂𝐄𝐒𝐒𝐅𝐔𝐋</div>
+    <div class="popup" id="errorPopup" style="background:rgba(20,0,0,0.9); border:3px solid #f00; color:#f00;">Wʀᴏɴɢ Pᴀssᴡᴏʀᴅ</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyD_pB48kq5kukk8N01f3CxuepuO6OrZdCk",
+        databaseURL: "https://papajid4x-default-rtdb.firebaseio.com",
+        projectId: "papajid4x",
+        appId: "1:578327826234:android:6a9f2ec3ae4c1fb4d48a03"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let currentVisible = 'loginBox';
+    let currentPeriod = "";
+    
+    const bigPairs = ["0➪9","1➪8","2➪7","3➪6","4➪5"];
+    const smallPairs = ["9➪0","8➪1","7➪2","6➪3","5➪4"];
+    const extraPairs = ["1➪7","6➪8","1➪3","1➪4","0➪4","0➪2","0➪3","9➪7","9➪5","8➪5","6➪9","9➪4","8➪2","0➪7"];
+
+    // মামার দেওয়া Period জেনারেটর
+    function generatePeriod() {
+        const now = new Date();
+        const istOffset = 5.5 * 60;
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const istTime = new Date(utc + (istOffset * 60000));
+        const hours = istTime.getHours();
+        const minutes = istTime.getMinutes();
+        const seconds = istTime.getSeconds();
+        const startHour = 5;
+        const startMinute = 30;
+        let elapsedSeconds = (hours * 3600 + minutes * 60 + seconds) - (startHour * 3600 + startMinute * 60);
+        if (elapsedSeconds < 0) elapsedSeconds = 0;
+        const totalPeriods = Math.floor(elapsedSeconds / 30);
+        const upcomingPeriod = totalPeriods + 1;
+        const yyyy = istTime.getFullYear();
+        const mm = String(istTime.getMonth() + 1).padStart(2, '0');
+        const dd = String(istTime.getDate()).padStart(2, '0');
+        const datePart = `${yyyy}${mm}${dd}`;
+        const periodNumber = "100005" + String(upcomingPeriod).padStart(4, '0');
+        return datePart + periodNumber;
+    }
+
+    function updateSystem() {
+        const newPeriod = generatePeriod();
+        const now = new Date();
+        const seconds = now.getSeconds();
+        const remainingSeconds = 30 - (seconds % 30);
+        
+        // টাইমার আপডেট
+        document.getElementById("timerDisplay").innerText = `00:${String(remainingSeconds).padStart(2, '0')}`;
+        
+        // পিরিয়ড চেঞ্জ হলে সিগনাল আপডেট
+        if (newPeriod !== currentPeriod) {
+            currentPeriod = newPeriod;
+            document.getElementById("periodDisplay").innerText = "PERIOD: " + currentPeriod;
+            updatePrediction();
+        }
+    }
+
+    function updatePrediction() {
+        const isBig = Math.random() > 0.5;
+        const sigText = isBig ? "BIG" : "SMALL";
+        document.getElementById('signalDisplay').textContent = sigText;
+        document.getElementById('signalDisplay').style.color = isBig ? "#0f0" : "#f00";
+        
+        let pair;
+        if(Math.random() < 0.3) {
+            pair = extraPairs[Math.floor(Math.random() * extraPairs.length)];
+        } else {
+            pair = isBig ? bigPairs[Math.floor(Math.random() * bigPairs.length)] : smallPairs[Math.floor(Math.random() * smallPairs.length)];
+        }
+        document.getElementById('signalNumber').textContent = pair;
+    }
+
+    function validateLogin() {
+        const pass = document.getElementById('passwordInput').value.trim();
+        if(!pass) return;
+        db.ref('keys/' + pass).once('value', (snapshot) => {
+            if (snapshot.exists()) {
+                document.getElementById('successPopup').style.display='block';
+                setTimeout(() => {
+                    document.getElementById('successPopup').style.display='none';
+                    document.getElementById('loginBox').style.display='none';
+                    document.getElementById('signalBox').style.display='block';
+                    currentVisible = 'signalBox';
+                    setInterval(updateSystem, 1000); // লগইন এর পর সিস্টেম চালু
+                }, 1500);
+            } else { 
+                document.getElementById('errorPopup').style.display='block';
+                setTimeout(()=> document.getElementById('errorPopup').style.display='none', 2000);
+            }
+        });
+    }
+
+    function minimize(id) {
+        document.getElementById(id).style.display = 'none';
+        document.getElementById('floatingLogo').style.display = 'block';
+    }
+
+    function restore() {
+        document.getElementById('floatingLogo').style.display = 'none';
+        document.getElementById(currentVisible).style.display = 'block';
+    }
+
+    function makeDraggable(el) {
+        let x = 0, y = 0, initialX, initialY, active = false;
+        el.addEventListener("touchstart", (e) => {
+            initialX = e.touches[0].clientX - x; initialY = e.touches[0].clientY - y;
+            if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") active = true;
+        }, false);
+        document.addEventListener("touchmove", (e) => {
+            if (active) {
+                e.preventDefault();
+                x = e.touches[0].clientX - initialX; y = e.touches[0].clientY - initialY;
+                el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            }
+        }, {passive: false});
+        document.addEventListener("touchend", () => active = false, false);
+    }
+
+    makeDraggable(document.getElementById("loginBox"));
+    makeDraggable(document.getElementById("signalBox"));
+    makeDraggable(document.getElementById("floatingLogo"));
+</script>
+</body>
+</html>
